@@ -291,6 +291,7 @@ static void emit_capture_health(
         "\"block_rq_issue_seen\": %llu, \"block_rq_issue_unstamped\": %llu, "
         "\"block_rq_complete_emitted\": %llu, \"block_rq_requeue_seen\": %llu, "
         "\"block_rq_complete_seen\": %llu, \"block_rq_complete_no_issue\": %llu, "
+        "\"nvme_setup_cmd_stored\": %llu, \"nvme_complete_rq_emitted\": %llu, "
         "\"expired_issue_cnt\": %llu, "
         "\"errstr_logged\": %llu, \"errstr_dropped\": %llu}\n",
         (unsigned long long)mono.tv_sec * 1000000000ULL + mono.tv_nsec,
@@ -302,6 +303,8 @@ static void emit_capture_health(
         (unsigned long long)minfo->skel->bss->block_rq_requeue_seen,
         (unsigned long long)minfo->skel->bss->block_rq_complete_seen,
         (unsigned long long)minfo->skel->bss->block_rq_complete_no_issue,
+        (unsigned long long)minfo->skel->bss->nvme_setup_cmd_stored,
+        (unsigned long long)minfo->skel->bss->nvme_complete_rq_emitted,
         minfo->expired_issue_cnt,
         minfo->skel->bss->errstr_logged, minfo->skel->bss->errstr_dropped);
         
@@ -582,14 +585,9 @@ int setup_monitor(struct monitor_info *minfo)
         //bpf_program__set_autoload(minfo->skel->progs.on_nvme_setup_cmd, false);
         return 2;
     }
-    
+
     minfo->expired_issue_cnt = 0;
-    /*BEGIN block from .bt, see also root_pid below, after load*/
-    /* set plain vars */
-    minfo->skel->bss->block_rq_issue_seen = 0;
-    minfo->skel->bss->block_rq_issue_unstamped = 0;
-    minfo->skel->bss->block_rq_complete_emitted = 0;
-    minfo->skel->bss->block_rq_requeue_seen = 0;
+
     if (hla_monitor_bpf__load(minfo->skel)) {
         fprintf(stderr, "%s: BPF load failed (need root + tracepoints in BTF)\n",
                 MSG_ERR_PREFIX);
@@ -685,26 +683,26 @@ int parse_cmdline_args(
     }
 
     for (int i = 1; i < argc; i++) {
-		if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-			fprintf(stderr, "%s: usage: %s --root_pid PID "
+        if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
+            fprintf(stderr, "%s: usage: %s --root_pid PID "
                             "[--jsonl PATH/FILE.jsonl] [--marker_so PATH/FILE.so]\n", 
                             MSG_INFO_PREFIX, argv[0]);
-			return 1;
-		} else if (!strcmp(argv[i], "--root_pid") && ((i+1) < argc)) {
+            return 1;
+        } else if (!strcmp(argv[i], "--root_pid") && ((i+1) < argc)) {
             *root_pid = (unsigned int)atoi(argv[++i]);
             received_root_pid = 1;
         }
-		else if (!strcmp(argv[i], "--jsonl") && ((i+1) < argc)) {
+        else if (!strcmp(argv[i], "--jsonl") && ((i+1) < argc)) {
             *jsonl_path = argv[++i];
         }
         else if (!strcmp(argv[i], "--marker_so") && ((i+1) < argc)) {
             *so_path = argv[++i];
         }
-		else { 
+        else { 
             fprintf(stderr, "%s: unknown arg %s\n", MSG_WARN_PREFIX, argv[i]); 
             return 2; 
         }
-	}
+    }
     if (!received_root_pid) {
         fprintf(stderr, "%s: --root_pid is a mandatory arg\n", MSG_ERR_PREFIX); 
         return 2; 

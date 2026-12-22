@@ -225,9 +225,27 @@ map.  A key count that keeps rising points to a leak, and a count near
 .B max_map_keys
 means that
 .B block_io
-records have stopped.  The last
+records have stopped.
+.IP
+.B nvme_setup_cmd_stored
+is the number of NVMe commands that the monitor stored at setup, and
+.B nvme_complete_rq_emitted
+is the number of
+.B nvme_io
+records that it sent.  The first is never smaller than the second.  The
+difference is the number of commands that are still in flight, plus those that
+never completed.  A command that could not be stored at setup is not counted in
+.BR nvme_setup_cmd_stored .
+The BPF program reports it as an
+.B error_msg
+record and in
+.BR errstr_logged ,
+as it does a completion record that could not be sent.
+.IP
+The file holds one
 .B capture_health
-record in the file describes the whole capture.
+record, written at the end of the capture, and it describes the whole capture.
+The periodic records go to standard output.
 .PP
 Most event records also carry the identity of the task and the application
 context:

@@ -28,456 +28,456 @@
 
 
 struct nvme_abort_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[9];
-	__le16 sqid;
-	__u16 cid;
-	__u32 rsvd11[5];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[9];
+    __le16 sqid;
+    __u16 cid;
+    __u32 rsvd11[5];
 };
 
 struct nvme_ana_group_desc {
-	__le32 grpid;
-	__le32 nnsids;
-	__le64 chgcnt;
-	__u8 state;
-	__u8 rsvd17[15];
-	__le32 nsids[0];
+    __le32 grpid;
+    __le32 nnsids;
+    __le64 chgcnt;
+    __u8 state;
+    __u8 rsvd17[15];
+    __le32 nsids[0];
 };
 
 struct nvme_ana_rsp_hdr {
-	__le64 chgcnt;
-	__le16 ngrps;
-	__le16 rsvd10[3];
+    __le64 chgcnt;
+    __le16 ngrps;
+    __le16 rsvd10[3];
 };
 
 struct nvme_sgl_desc {
-	__le64 addr;
-	__le32 length;
-	__u8 rsvd[3];
-	__u8 type;
+    __le64 addr;
+    __le32 length;
+    __u8 rsvd[3];
+    __u8 type;
 };
 
 struct nvme_keyed_sgl_desc {
-	__le64 addr;
-	__u8 length[3];
-	__u8 key[4];
-	__u8 type;
+    __le64 addr;
+    __u8 length[3];
+    __u8 key[4];
+    __u8 type;
 };
 
 union nvme_data_ptr {
-	struct {
-		__le64 prp1;
-		__le64 prp2;
-	};
-	struct nvme_sgl_desc sgl;
-	struct nvme_keyed_sgl_desc ksgl;
+    struct {
+        __le64 prp1;
+        __le64 prp2;
+    };
+    struct nvme_sgl_desc sgl;
+    struct nvme_keyed_sgl_desc ksgl;
 };
 
 struct nvme_common_command {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__le32 cdw2[2];
-	__le64 metadata;
-	union nvme_data_ptr dptr;
-	union {
-		struct {
-			__le32 cdw10;
-			__le32 cdw11;
-			__le32 cdw12;
-			__le32 cdw13;
-			__le32 cdw14;
-			__le32 cdw15;
-		};
-		struct {
-			__le32 cdw10;
-			__le32 cdw11;
-			__le32 cdw12;
-			__le32 cdw13;
-			__le32 cdw14;
-			__le32 cdw15;
-		} cdws;
-	};
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __le32 cdw2[2];
+    __le64 metadata;
+    union nvme_data_ptr dptr;
+    union {
+        struct {
+            __le32 cdw10;
+            __le32 cdw11;
+            __le32 cdw12;
+            __le32 cdw13;
+            __le32 cdw14;
+            __le32 cdw15;
+        };
+        struct {
+            __le32 cdw10;
+            __le32 cdw11;
+            __le32 cdw12;
+            __le32 cdw13;
+            __le32 cdw14;
+            __le32 cdw15;
+        } cdws;
+    };
 };
 
 struct nvme_rw_command {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__le32 cdw2;
-	__le32 cdw3;
-	__le64 metadata;
-	union nvme_data_ptr dptr;
-	__le64 slba;
-	__le16 length;
-	__le16 control;
-	__le32 dsmgmt;
-	__le32 reftag;
-	__le16 lbat;
-	__le16 lbatm;
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __le32 cdw2;
+    __le32 cdw3;
+    __le64 metadata;
+    union nvme_data_ptr dptr;
+    __le64 slba;
+    __le16 length;
+    __le16 control;
+    __le32 dsmgmt;
+    __le32 reftag;
+    __le16 lbat;
+    __le16 lbatm;
 };
 
 struct nvme_identify {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__u8 cns;
-	__u8 rsvd3;
-	__le16 ctrlid;
-	__le16 cnssid;
-	__u8 rsvd11;
-	__u8 csi;
-	__u32 rsvd12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __u8 cns;
+    __u8 rsvd3;
+    __le16 ctrlid;
+    __le16 cnssid;
+    __u8 rsvd11;
+    __u8 csi;
+    __u32 rsvd12[4];
 };
 
 struct nvme_features {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__le32 fid;
-	__le32 dword11;
-	__le32 dword12;
-	__le32 dword13;
-	__le32 dword14;
-	__le32 dword15;
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __le32 fid;
+    __le32 dword11;
+    __le32 dword12;
+    __le32 dword13;
+    __le32 dword14;
+    __le32 dword15;
 };
 
 struct nvme_create_cq {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[5];
-	__le64 prp1;
-	__u64 rsvd8;
-	__le16 cqid;
-	__le16 qsize;
-	__le16 cq_flags;
-	__le16 irq_vector;
-	__u32 rsvd12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[5];
+    __le64 prp1;
+    __u64 rsvd8;
+    __le16 cqid;
+    __le16 qsize;
+    __le16 cq_flags;
+    __le16 irq_vector;
+    __u32 rsvd12[4];
 };
 
 struct nvme_create_sq {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[5];
-	__le64 prp1;
-	__u64 rsvd8;
-	__le16 sqid;
-	__le16 qsize;
-	__le16 sq_flags;
-	__le16 cqid;
-	__u32 rsvd12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[5];
+    __le64 prp1;
+    __u64 rsvd8;
+    __le16 sqid;
+    __le16 qsize;
+    __le16 sq_flags;
+    __le16 cqid;
+    __u32 rsvd12[4];
 };
 
 struct nvme_delete_queue {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[9];
-	__le16 qid;
-	__u16 rsvd10;
-	__u32 rsvd11[5];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[9];
+    __le16 qid;
+    __u16 rsvd10;
+    __u32 rsvd11[5];
 };
 
 struct nvme_download_firmware {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[5];
-	union nvme_data_ptr dptr;
-	__le32 numd;
-	__le32 offset;
-	__u32 rsvd12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[5];
+    union nvme_data_ptr dptr;
+    __le32 numd;
+    __le32 offset;
+    __u32 rsvd12[4];
 };
 
 struct nvme_format_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[4];
-	__le32 cdw10;
-	__u32 rsvd11[5];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[4];
+    __le32 cdw10;
+    __u32 rsvd11[5];
 };
 
 struct nvme_dsm_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__le32 nr;
-	__le32 attributes;
-	__u32 rsvd12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __le32 nr;
+    __le32 attributes;
+    __u32 rsvd12[4];
 };
 
 struct nvme_write_zeroes_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2;
-	__le64 metadata;
-	union nvme_data_ptr dptr;
-	__le64 slba;
-	__le16 length;
-	__le16 control;
-	__le32 dsmgmt;
-	__le32 reftag;
-	__le16 lbat;
-	__le16 lbatm;
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2;
+    __le64 metadata;
+    union nvme_data_ptr dptr;
+    __le64 slba;
+    __le16 length;
+    __le16 control;
+    __le32 dsmgmt;
+    __le32 reftag;
+    __le16 lbat;
+    __le16 lbatm;
 };
 
 struct nvme_zone_mgmt_send_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__le32 cdw2[2];
-	__le64 metadata;
-	union nvme_data_ptr dptr;
-	__le64 slba;
-	__le32 cdw12;
-	__u8 zsa;
-	__u8 select_all;
-	__u8 rsvd13[2];
-	__le32 cdw14[2];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __le32 cdw2[2];
+    __le64 metadata;
+    union nvme_data_ptr dptr;
+    __le64 slba;
+    __le32 cdw12;
+    __u8 zsa;
+    __u8 select_all;
+    __u8 rsvd13[2];
+    __le32 cdw14[2];
 };
 
 struct nvme_zone_mgmt_recv_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__le64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__le64 slba;
-	__le32 numd;
-	__u8 zra;
-	__u8 zrasf;
-	__u8 pr;
-	__u8 rsvd13;
-	__le32 cdw14[2];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __le64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __le64 slba;
+    __le32 numd;
+    __u8 zra;
+    __u8 zrasf;
+    __u8 pr;
+    __u8 rsvd13;
+    __le32 cdw14[2];
 };
 
 struct nvme_get_log_page_command {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__u8 lid;
-	__u8 lsp;
-	__le16 numdl;
-	__le16 numdu;
-	__le16 lsi;
-	union {
-		struct {
-			__le32 lpol;
-			__le32 lpou;
-		};
-		__le64 lpo;
-	};
-	__u8 rsvd14[3];
-	__u8 csi;
-	__u32 rsvd15;
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __u8 lid;
+    __u8 lsp;
+    __le16 numdl;
+    __le16 numdu;
+    __le16 lsi;
+    union {
+        struct {
+            __le32 lpol;
+            __le32 lpou;
+        };
+        __le64 lpo;
+    };
+    __u8 rsvd14[3];
+    __u8 csi;
+    __u32 rsvd15;
 };
 
 struct nvmf_common_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[35];
-	__u8 ts[24];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[35];
+    __u8 ts[24];
 };
 
 struct nvmf_connect_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[19];
-	union nvme_data_ptr dptr;
-	__le16 recfmt;
-	__le16 qid;
-	__le16 sqsize;
-	__u8 cattr;
-	__u8 resv3;
-	__le32 kato;
-	__u8 resv4[12];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[19];
+    union nvme_data_ptr dptr;
+    __le16 recfmt;
+    __le16 qid;
+    __le16 sqsize;
+    __u8 cattr;
+    __u8 resv3;
+    __le32 kato;
+    __u8 resv4[12];
 };
 
 struct nvmf_property_set_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[35];
-	__u8 attrib;
-	__u8 resv3[3];
-	__le32 offset;
-	__le64 value;
-	__u8 resv4[8];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[35];
+    __u8 attrib;
+    __u8 resv3[3];
+    __le32 offset;
+    __le64 value;
+    __u8 resv4[8];
 };
 
 struct nvmf_property_get_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[35];
-	__u8 attrib;
-	__u8 resv3[3];
-	__le32 offset;
-	__u8 resv4[16];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[35];
+    __u8 attrib;
+    __u8 resv3[3];
+    __le32 offset;
+    __u8 resv4[16];
 };
 
 struct nvmf_auth_common_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[19];
-	union nvme_data_ptr dptr;
-	__u8 resv3;
-	__u8 spsp0;
-	__u8 spsp1;
-	__u8 secp;
-	__le32 al_tl;
-	__u8 resv4[16];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[19];
+    union nvme_data_ptr dptr;
+    __u8 resv3;
+    __u8 spsp0;
+    __u8 spsp1;
+    __u8 secp;
+    __le32 al_tl;
+    __u8 resv4[16];
 };
 
 struct nvmf_auth_send_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[19];
-	union nvme_data_ptr dptr;
-	__u8 resv3;
-	__u8 spsp0;
-	__u8 spsp1;
-	__u8 secp;
-	__le32 tl;
-	__u8 resv4[16];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[19];
+    union nvme_data_ptr dptr;
+    __u8 resv3;
+    __u8 spsp0;
+    __u8 spsp1;
+    __u8 secp;
+    __le32 tl;
+    __u8 resv4[16];
 };
 
 struct nvmf_auth_receive_command {
-	__u8 opcode;
-	__u8 resv1;
-	__u16 command_id;
-	__u8 fctype;
-	__u8 resv2[19];
-	union nvme_data_ptr dptr;
-	__u8 resv3;
-	__u8 spsp0;
-	__u8 spsp1;
-	__u8 secp;
-	__le32 al;
-	__u8 resv4[16];
+    __u8 opcode;
+    __u8 resv1;
+    __u16 command_id;
+    __u8 fctype;
+    __u8 resv2[19];
+    union nvme_data_ptr dptr;
+    __u8 resv3;
+    __u8 spsp0;
+    __u8 spsp1;
+    __u8 secp;
+    __le32 al;
+    __u8 resv4[16];
 };
 
 struct nvme_dbbuf {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__u32 rsvd1[5];
-	__le64 prp1;
-	__le64 prp2;
-	__u32 rsvd12[6];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __u32 rsvd1[5];
+    __le64 prp1;
+    __le64 prp2;
+    __u32 rsvd12[6];
 };
 
 struct nvme_directive_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__u64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__le32 numd;
-	__u8 doper;
-	__u8 dtype;
-	__le16 dspec;
-	__u8 endir;
-	__u8 tdtype;
-	__u16 rsvd15;
-	__u32 rsvd16[3];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __u64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __le32 numd;
+    __u8 doper;
+    __u8 dtype;
+    __le16 dspec;
+    __u8 endir;
+    __u8 tdtype;
+    __u16 rsvd15;
+    __u32 rsvd16[3];
 };
 
 struct nvme_io_mgmt_recv_cmd {
-	__u8 opcode;
-	__u8 flags;
-	__u16 command_id;
-	__le32 nsid;
-	__le64 rsvd2[2];
-	union nvme_data_ptr dptr;
-	__u8 mo;
-	__u8 rsvd11;
-	__u16 mos;
-	__le32 numd;
-	__le32 cdw12[4];
+    __u8 opcode;
+    __u8 flags;
+    __u16 command_id;
+    __le32 nsid;
+    __le64 rsvd2[2];
+    union nvme_data_ptr dptr;
+    __u8 mo;
+    __u8 rsvd11;
+    __u16 mos;
+    __le32 numd;
+    __le32 cdw12[4];
 };
 
 struct nvme_command {
-	union {
-		struct nvme_common_command common;
-		struct nvme_rw_command rw;
-		struct nvme_identify identify;
-		struct nvme_features features;
-		struct nvme_create_cq create_cq;
-		struct nvme_create_sq create_sq;
-		struct nvme_delete_queue delete_queue;
-		struct nvme_download_firmware dlfw;
-		struct nvme_format_cmd format;
-		struct nvme_dsm_cmd dsm;
-		struct nvme_write_zeroes_cmd write_zeroes;
-		struct nvme_zone_mgmt_send_cmd zms;
-		struct nvme_zone_mgmt_recv_cmd zmr;
-		struct nvme_abort_cmd abort;
-		struct nvme_get_log_page_command get_log_page;
-		struct nvmf_common_command fabrics;
-		struct nvmf_connect_command connect;
-		struct nvmf_property_set_command prop_set;
-		struct nvmf_property_get_command prop_get;
-		struct nvmf_auth_common_command auth_common;
-		struct nvmf_auth_send_command auth_send;
-		struct nvmf_auth_receive_command auth_receive;
-		struct nvme_dbbuf dbbuf;
-		struct nvme_directive_cmd directive;
-		struct nvme_io_mgmt_recv_cmd imr;
-	};
+    union {
+        struct nvme_common_command common;
+        struct nvme_rw_command rw;
+        struct nvme_identify identify;
+        struct nvme_features features;
+        struct nvme_create_cq create_cq;
+        struct nvme_create_sq create_sq;
+        struct nvme_delete_queue delete_queue;
+        struct nvme_download_firmware dlfw;
+        struct nvme_format_cmd format;
+        struct nvme_dsm_cmd dsm;
+        struct nvme_write_zeroes_cmd write_zeroes;
+        struct nvme_zone_mgmt_send_cmd zms;
+        struct nvme_zone_mgmt_recv_cmd zmr;
+        struct nvme_abort_cmd abort;
+        struct nvme_get_log_page_command get_log_page;
+        struct nvmf_common_command fabrics;
+        struct nvmf_connect_command connect;
+        struct nvmf_property_set_command prop_set;
+        struct nvmf_property_get_command prop_get;
+        struct nvmf_auth_common_command auth_common;
+        struct nvmf_auth_send_command auth_send;
+        struct nvmf_auth_receive_command auth_receive;
+        struct nvme_dbbuf dbbuf;
+        struct nvme_directive_cmd directive;
+        struct nvme_io_mgmt_recv_cmd imr;
+    };
 };
 
 union nvme_result {
-	__le16 u16;
-	__le32 u32;
-	__le64 u64;
+    __le16 u16;
+    __le32 u32;
+    __le64 u64;
 } __attribute__((preserve_access_index));
 
 struct nvme_ctrl {
-	int instance;
+    int instance;
 } __attribute__((preserve_access_index));
 
 struct nvme_request {
-	struct nvme_command *cmd;
-	union nvme_result result;
-	struct nvme_ctrl *ctrl;
-	__u16 status;
-	__u8  retries;
+    struct nvme_command *cmd;
+    union nvme_result result;
+    struct nvme_ctrl *ctrl;
+    __u16 status;
+    __u8  retries;
 } __attribute__((preserve_access_index));
 
 #endif /* VMLINUX_HAS_NVME_TYPES */
@@ -493,7 +493,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __u8);
+    __type(value, __u8);
 } tracked_pids SEC(".maps");
 
 struct {
@@ -530,7 +530,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __s64);
+    __type(value, __s64);
 } gi_idx SEC(".maps");
 
 // gi_wid[tid]
@@ -538,7 +538,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __s64);
+    __type(value, __s64);
 } gi_wid SEC(".maps");
 
 // gi_in[tid]
@@ -546,7 +546,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __u8);
+    __type(value, __u8);
 } gi_in SEC(".maps");
 
 // cur_op[tid]
@@ -554,7 +554,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __s64);
+    __type(value, __s64);
 } cur_op SEC(".maps");
 
 // cur_op_in[tid]
@@ -562,7 +562,7 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, HASH_SIZE);
     __type(key, __u32);
-	__type(value, __u8);
+    __type(value, __u8);
 } cur_op_in SEC(".maps");
 
 /* Using instead of BPF_MAP_TYPE_HASH so that entries that remain stale 
@@ -608,10 +608,10 @@ struct {
 } scoped_ino SEC(".maps");
 
 struct {
-	__uint(type, BPF_MAP_TYPE_HASH);
-	__uint(max_entries, HASH_SIZE);
-	__type(key, __u64);           /* struct request pointer */
-	__type(value, struct inflight_nvme_cmd_s);
+    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(max_entries, HASH_SIZE);
+    __type(key, __u64);           /* struct request pointer */
+    __type(value, struct inflight_nvme_cmd_s);
 } inflight_nvme_cmd SEC(".maps");
 
 
@@ -628,6 +628,9 @@ volatile __u8 scope_active;
  * submit time would be needed: bio → page → mapping → inode */
 volatile __u64 block_rq_complete_seen;
 volatile __u64 block_rq_complete_no_issue;
+
+volatile __u64 nvme_setup_cmd_stored;
+volatile __u64 nvme_complete_rq_emitted;
 
 #ifdef VMLINUX_HAS_PG_HEAD
 /* Local "flavors" of struct folio. libbpf drops the ___suffix and matches
@@ -680,8 +683,8 @@ static __always_inline __u32 folio_order_of(struct folio *f)
 
 // used to store ERR_STR_LEN-char long errors
 struct {
-	__uint(type, BPF_MAP_TYPE_RINGBUF);
-	__uint(max_entries, 1 << 16);
+    __uint(type, BPF_MAP_TYPE_RINGBUF);
+    __uint(max_entries, 1 << 16);
 } errstr SEC(".maps");
 volatile __u64 errstr_logged;
 volatile __u64 errstr_dropped;
@@ -1328,13 +1331,13 @@ int BPF_UPROBE(on_so_getitem_exit, long idx, long worker_id)
 SEC("tp_btf/nvme_setup_cmd")
 int BPF_PROG(nvme_setup, struct request *req, struct nvme_command *cmd)
 {
-	if (!req || !cmd)
-		return 0;
+if (!req || !cmd)
+        return 0;
 
     const __u32 tid = get_tid();
     const __u32 pid = get_pid();
-	struct gendisk *d = BPF_CORE_READ(req, q, disk);
-	
+    struct gendisk *d = BPF_CORE_READ(req, q, disk);
+
     __u32 dev = 0;
     if (d) {
         dev = ((__u32)BPF_CORE_READ(d, major) << 20) | BPF_CORE_READ(d, first_minor);
@@ -1343,24 +1346,24 @@ int BPF_PROG(nvme_setup, struct request *req, struct nvme_command *cmd)
         return 0;
     //TODO: Kaitrace was filtering by opcode NVME_OP_WRITE or NVME_OP_READ
 
-	__u64 now = bpf_ktime_get_ns();
-	__u64 key = (__u64)(unsigned long)req;
-	struct inflight_nvme_cmd_s val = {};
-	val.ts_setup = now;
-	val.nsid = BPF_CORE_READ(cmd, common.nsid);
-    
+    __u64 now = bpf_ktime_get_ns();
+    __u64 key = (__u64)(unsigned long)req;
+    struct inflight_nvme_cmd_s val = {};
+    val.ts_setup = now;
+    val.nsid = BPF_CORE_READ(cmd, common.nsid);
+
     val.qid = 0;
     if (d) {
         bpf_probe_read_kernel_str(val.disk, DISKNAME_SZ, d->disk_name);
         //TODO: added 1 to match current behavior in KaiTrace
         val.qid = (BPF_CORE_READ(req, mq_hctx, queue_num) + 1);
     }
-    
+
     // TODO: in Kaitrace it was BPF_CORE_READ(req, tag);
     val.cid = BPF_CORE_READ(cmd, common.command_id);
-    
-	val.nvme_opcode = BPF_CORE_READ(cmd, common.opcode);
-	switch (val.nvme_opcode) {
+
+    val.nvme_opcode = BPF_CORE_READ(cmd, common.opcode);
+    switch (val.nvme_opcode) {
         case NVME_OP_WRITE:
         case NVME_OP_READ:
         case NVME_OP_WRITE_UNCOR:
@@ -1380,59 +1383,64 @@ int BPF_PROG(nvme_setup, struct request *req, struct nvme_command *cmd)
             break;
         default:
             break;
-	}
+    }
     val.tid = tid;
     val.tgid = pid;
-    
+
     val.ctrl_id = -1;
     __u64 pdu = (__u64)(unsigned long)req + bpf_core_type_size(struct request);
     struct nvme_ctrl *ctrl = BPF_CORE_READ((struct nvme_request *)pdu, ctrl);
     if (ctrl)
         val.ctrl_id = BPF_CORE_READ(ctrl, instance);
-    
+
     get_ctx(tid, pid, &(val.c));
 
-	if (bpf_map_update_elem(&inflight_nvme_cmd, &key, &val, BPF_ANY)) {
-		logerr("failed to add key to inflight_nvme_cmd in tp_btf/nvme_setup_cmd event");
+    if (bpf_map_update_elem(&inflight_nvme_cmd, &key, &val, BPF_ANY)) {
+        logerr("failed to add key to inflight_nvme_cmd in tp_btf/nvme_setup_cmd event");
     }
-    
-	return 0;
+    else {
+        __sync_fetch_and_add(&nvme_setup_cmd_stored, 1);
+    }
+
+    return 0;
 }
 
 SEC("tp_btf/nvme_complete_rq")
 int BPF_PROG(nvme_complete, struct request *req)
 {
-	if (!req)
-		return 0;
+    if (!req)
+        return 0;
     
-	__u64 key = (__u64)(unsigned long)req;
-	struct inflight_nvme_cmd_s *v = bpf_map_lookup_elem(&inflight_nvme_cmd, &key);
-	if (!v)
-		return 0;
+    __u64 key = (__u64)(unsigned long)req;
+    struct inflight_nvme_cmd_s *v = bpf_map_lookup_elem(&inflight_nvme_cmd, &key);
+    if (!v)
+        return 0;
 
     __u64 now = bpf_ktime_get_ns();
-	struct tp_nvme_complete_event *e = bpf_ringbuf_reserve(&events, sizeof(*e), 0);
-	if (!e) {
-		logerr("failed to alloc tp_btf/nvme_complete_rq event");
-		bpf_map_delete_elem(&inflight_nvme_cmd, &key);
-		return 0;
-	}
-	e->ev_type = NVME_IO_EVENT;
-	e->ts = now;
-	e->lat_ns = now - v->ts_setup;
-	/* struct nvme_request is the driver pdu directly after the request;
-	 * go via a scalar address (trusted-ptr arithmetic is prohibited) with a
-	 * CO-RE-relocated struct size. */
-	__u64 pdu = (__u64)(unsigned long)req + bpf_core_type_size(struct request);
-	e->status = BPF_CORE_READ((struct nvme_request *)pdu, status);
+    struct tp_nvme_complete_event *e = bpf_ringbuf_reserve(&events, sizeof(*e), 0);
+    if (!e) {
+        logerr("failed to alloc tp_btf/nvme_complete_rq event");
+        bpf_map_delete_elem(&inflight_nvme_cmd, &key);
+        return 0;
+    }
+    e->ev_type = NVME_IO_EVENT;
+    e->ts = now;
+    e->lat_ns = now - v->ts_setup;
+    /* struct nvme_request is the driver pdu directly after the request;
+     * go via a scalar address (trusted-ptr arithmetic is prohibited) with a
+     * CO-RE-relocated struct size. */
+    __u64 pdu = (__u64)(unsigned long)req + bpf_core_type_size(struct request);
+    e->status = BPF_CORE_READ((struct nvme_request *)pdu, status);
     e->result = BPF_CORE_READ((struct nvme_request *)pdu, result.u64); //little endian, thus no conversion needed on x86-64 or arm64
-	e->retries = BPF_CORE_READ((struct nvme_request *)pdu, retries);
+    e->retries = BPF_CORE_READ((struct nvme_request *)pdu, retries);
     __builtin_memcpy(&e->cmd, v, sizeof(e->cmd));
-    
+
     __builtin_memset(e->_pad, 0, sizeof(e->_pad));
-	bpf_ringbuf_submit(e, 0);
-	bpf_map_delete_elem(&inflight_nvme_cmd, &key);
-	return 0;
+    bpf_ringbuf_submit(e, 0);
+    bpf_map_delete_elem(&inflight_nvme_cmd, &key);
+
+    __sync_fetch_and_add(&nvme_complete_rq_emitted, 1);
+    return 0;
 }
 
 

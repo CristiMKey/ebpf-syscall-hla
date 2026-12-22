@@ -544,3 +544,82 @@ def test_device_scope_covers_every_file_on_the_device(hla, scratch_any):
         fills = [e for e in _of(events, "mmap_fill") if e["i_ino"] == ino]
         assert sum(e["bytes"] for e in fills) == SIZE
         assert {_tags(e) for e in fills} == {(4, 5, 1, 1, 3)}
+
+
+def _nvme_disk_of(path):
+    """Name of the whole NVMe disk (for example nvme0n1) that holds `path`."""
+    st = os.stat(path)
+    sysdev = Path(os.path.realpath(f"/sys/dev/block/{os.major(st.st_dev)}:{os.minor(st.st_dev)}"))
+    if (sysdev / "partition").exists():
+        sysdev = sysdev.parent
+    return sysdev.name
+
+
+def test_nvme_error_status_is_reported(hla, scratch):
+    # A read past the end of the namespace is rejected by the controller with
+    # "LBA Out of Range" (NVMe base specification, generic status 0x80). nvme-cli
+    # sends it through the driver's ioctl path, which has no block-layer range
+    # check. nvme_setup_cmd has no process filter, so the monitor records the
+    # command although nvme-cli is not a tracked process.
+    _require_physical_nvme(scratch)
+    nvme = shutil.which("nvme")
+    if nvme is None:
+        pytest.skip("nvme-cli not installed")
+    disk = _nvme_disk_of(scratch)
+    lba = int(Path(f"/sys/block/{disk}/queue/logical_block_size").read_text())
+    nsze = int(Path(f"/sys/block/{disk}/size").read_text()) * 512 // lba    # namespace size in blocks
+    start = nsze + 1000                                      # first block after the end, plus a margin
+    nblocks = 8
+    sudo = [] if os.geteuid() == 0 else ["sudo", "-n"]
+    sent = {}
+
+    def send():
+        sent["cp"] = subprocess.run(
+            sudo + [nvme, "read", f"/dev/{disk}", f"--start-block={start}",
+                    f"--block-count={nblocks - 1}",          # nvme-cli counts blocks from zero
+                    f"--data-size={nblocks * lba}", f"--data={scratch / 'nvme_read_out.bin'}"],
+            capture_output=True, text=True)
+
+    events = hla("hold()\n", during=send)
+
+    cp = sent["cp"]
+    assert cp.returncode != 0, f"the controller accepted a read past the end: {cp.stdout}{cp.stderr}"
+    cmds = [e for e in _of(events, "nvme_io")
+            if e["disk"] == disk and e["opcode"] == 2 and e["slba"] == start]
+    assert len(cmds) == 1, f"expected one failed read at block {start}, got {cmds}"
+    c = cmds[0]
+    assert c["status"] != 0
+    assert (c["status"] >> 8) & 0x7 == 0 and c["status"] & 0xff == 0x80, \
+        f"expected generic status 0x80 (LBA Out of Range), got {c['status']:#x}"
+    assert c["nlb"] == nblocks - 1
+    assert c["qid"] >= 1                                     # an IO queue, not the admin queue
+    assert c["retries"] == 0                                 # a passthrough command is not retried
+    assert c["lat_ns"] > 0 and c["ts_complete"] - c["ts_setup"] == c["lat_ns"]
+
+
+def test_nvme_health_counters_cover_the_commands(hla, scratch):
+    # NVMe commands have no process filter, so other processes add to the
+    # counters; compare with inequalities. nvme_setup_cmd_seen counts only the
+    # commands that were stored at setup, so a failed store shows up only as an
+    # error message (errstr_logged).
+    _require_physical_nvme(scratch)
+    size = 64 << 10
+    f = _make_file(scratch, "nvme_count.bin", 1 << 20)
+    events = hla(f"""
+fd = os.open({str(f)!r}, os.O_WRONLY | os.O_DIRECT)
+buf = mmap.mmap(-1, {size})
+buf.write(b"\\x5a" * {size})
+lib.so_getitem_enter(31, 0)
+os.pwritev(fd, [buf], 0)
+lib.so_getitem_exit(31, 0)
+os.close(fd)
+""")
+    ours = [e for e in _of(events, "nvme_io")
+            if e["tgid"] == hla.child_pid and e["idx"] == 31 and e["opcode"] == 1]
+    assert ours
+    h = _last_health(events)
+    printed = len(_of(events, "nvme_io"))
+    assert h["errstr_logged"] == 0 and h["errstr_dropped"] == 0
+    assert h["nvme_complete_rq_emitted"] >= printed >= len(ours)
+    assert h["nvme_setup_cmd_seen"] >= h["nvme_complete_rq_emitted"]
+

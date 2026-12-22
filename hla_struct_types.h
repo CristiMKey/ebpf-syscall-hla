@@ -121,10 +121,10 @@ struct ra_event {
 };                              /* 88 bytes, no implicit padding */
 
 struct inflight_nvme_cmd_s {
-	__u64 ts_setup;
+    __u64 ts_setup;
     __u64 slba;
     struct ctx_stamp c;
-	__u32 nsid;
+    __u32 nsid;
     __u32 qid;          /* qid as the kaitrace probe reports it: mq_hctx->queue_num + 1, or 0 for the admin queue */
     __s32 cid;          /* full command_id from setup. cmd->common.command_id. The driver builds it as (genctr << 12) | req->tag. */
     __u32 nlb_zero;     /* rw.length (zero-based) */
@@ -161,14 +161,14 @@ struct inflight_nvme_cmd_s {
 #define GEOM_DSM   2   /* dsm_nr and dsm_attr are valid; no single range */
 
 struct tp_nvme_complete_event {
-	__u32 ev_type;      /* NVME_IO_EVENT */
+    __u32 ev_type;      /* NVME_IO_EVENT */
     __u32 status;       /* nvme_request status (0 = success) */
     struct inflight_nvme_cmd_s cmd;
-	__u64 ts;           /* time at cmd completion */
-	__u64 lat_ns;       /* latency (execution duration) */
+    __u64 ts;           /* time at cmd completion */
+    __u64 lat_ns;       /* latency (execution duration) */
     __u64 result;
-	__u8  retries;      /* nvme_request.retries at completion */
-	__u8  _pad[7];
+    __u8  retries;      /* nvme_request.retries at completion */
+    __u8  _pad[7];
 };
 
 #endif /* HLA_STRUCT_TYPES__H */
