@@ -597,6 +597,10 @@ def test_nvme_error_status_is_reported(hla, scratch):
     assert c["lat_ns"] > 0 and c["ts_complete"] - c["ts_setup"] == c["lat_ns"]
 
 
+def _last_health(events):
+    return _of(events, "capture_health")[-1]
+
+
 def test_nvme_health_counters_cover_the_commands(hla, scratch):
     # NVMe commands have no process filter, so other processes add to the
     # counters; compare with inequalities. nvme_setup_cmd_seen counts only the
@@ -623,3 +627,14 @@ os.close(fd)
     assert h["nvme_complete_rq_emitted"] >= printed >= len(ours)
     assert h["nvme_setup_cmd_seen"] >= h["nvme_complete_rq_emitted"]
 
+def test_capture_health_reports_nvme_counters(hla, scratch_any):
+    h = _last_health(hla("pass\n"))
+    for key in ("nvme_setup_cmd_seen", "nvme_complete_rq_emitted"):
+        assert isinstance(h[key], int) and h[key] >= 0, key
+
+
+def test_process_gated_health_counters_start_at_zero(hla, scratch_any):
+    # These counters count only tracked processes, and the workload does no IO.
+    h = _last_health(hla("pass\n"))
+    assert (h["block_rq_issue_seen"], h["block_rq_issue_unstamped"],
+            h["block_rq_complete_emitted"], h["block_rq_requeue_seen"]) == (0, 0, 0, 0)
