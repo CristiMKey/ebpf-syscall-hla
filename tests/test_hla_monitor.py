@@ -603,7 +603,7 @@ def _last_health(events):
 
 def test_nvme_health_counters_cover_the_commands(hla, scratch):
     # NVMe commands have no process filter, so other processes add to the
-    # counters; compare with inequalities. nvme_setup_cmd_seen counts only the
+    # counters; compare with inequalities. nvme_setup_cmd_stored counts only the
     # commands that were stored at setup, so a failed store shows up only as an
     # error message (errstr_logged).
     _require_physical_nvme(scratch)
@@ -625,11 +625,11 @@ os.close(fd)
     printed = len(_of(events, "nvme_io"))
     assert h["errstr_logged"] == 0 and h["errstr_dropped"] == 0
     assert h["nvme_complete_rq_emitted"] >= printed >= len(ours)
-    assert h["nvme_setup_cmd_seen"] >= h["nvme_complete_rq_emitted"]
+    assert h["nvme_setup_cmd_stored"] >= h["nvme_complete_rq_emitted"]
 
 def test_capture_health_reports_nvme_counters(hla, scratch_any):
     h = _last_health(hla("pass\n"))
-    for key in ("nvme_setup_cmd_seen", "nvme_complete_rq_emitted"):
+    for key in ("nvme_setup_cmd_stored", "nvme_complete_rq_emitted"):
         assert isinstance(h[key], int) and h[key] >= 0, key
 
 
